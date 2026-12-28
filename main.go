@@ -21,7 +21,7 @@ func iterateInput(input io.Reader, out io.Writer) {
 	scanner := bufio.NewScanner(input)
 	for scanner.Scan() {
 		ln := scanner.Text()
-		if strings.TrimSpace(ln) == key {
+		if strings.TrimSuffix(strings.TrimSpace(ln), ",") == key {
 			skipLines = false
 		}
 		if skipLines {
