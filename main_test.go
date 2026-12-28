@@ -170,6 +170,12 @@ func Test_iterateInput(t *testing.T) {
 `,
 		},
 		{
+			name:    "heredoc in list",
+			input:   "<<~CONFIG\n  CONFIG_MORE,\n  + literal\n  CONFIG,\n+ next\n",
+			out:     &bytes.Buffer{},
+			wantOut: "<<~CONFIG\n  CONFIG_MORE,\n  + literal\n  CONFIG,\n\x1b[32m+ next\x1b[0m\n",
+		},
+		{
 			name: "multiline example",
 			input: `
  # local_file.foo will be created
